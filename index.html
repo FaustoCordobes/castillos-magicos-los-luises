@@ -170,7 +170,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .lines .mini button{width:30px;height:30px;border-radius:8px;border:2px solid var(--line);background:var(--field);font-weight:800;cursor:pointer}
 .or{font-size:14px;margin:6px 0 0}.or a{color:var(--wa);font-weight:800}
 .sec{font-size:20px;margin:14px 0 8px;color:var(--ink)}
-.sendbox{position:sticky;bottom:-18px;background:var(--card);padding:6px 0 18px;margin-bottom:-18px;z-index:2}
+.sendbox{padding:8px 18px calc(12px + env(safe-area-inset-bottom));border-top:2px solid var(--line);background:var(--card)}
+.sendbox .err{margin:0 0 6px}
 .lines .rm{grid-column:2;justify-self:end;border:0;background:none;color:var(--pink);font-weight:800;font-size:13px;cursor:pointer;padding:4px 0}
 .tot{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 2px;font-family:var(--fh);font-weight:800;font-size:26px}
 .note{font-size:13px;color:var(--muted);margin:0 0 12px}
@@ -233,11 +234,55 @@ summary{cursor:pointer;font-weight:800;color:var(--muted);min-height:32px}
  .add,.qty{margin-top:8px;min-height:42px;font-size:16px}
  .qty button{height:38px}
  .h2{font-size:30px}
- .toast{top:auto;bottom:100px}
+ body .toast{top:auto;bottom:100px}
  .step{padding:12px}
 }
 .shade[hidden]{display:none}
 
+
+[hidden]{display:none!important}
+html.lock,html.lock body{overflow:hidden}
+button,a,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ob{overscroll-behavior:contain}
+.grab{display:none}
+.q{padding:14px 0;border-top:2px dashed var(--line);scroll-margin:12px}
+.q h3{font-size:19px;margin-bottom:10px}
+.q.need h3{color:var(--pink)}.q.need{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.day{flex:none;scroll-snap-align:start;width:62px;min-height:74px;border:2px solid var(--line);background:var(--field);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;line-height:1.15;padding:0}
+.day b{font-family:var(--fh);font-size:24px;line-height:1}
+.day small{font-size:12px;font-weight:800;color:var(--muted)}
+.day.we small:first-child{color:var(--pink)}
+.day[aria-pressed=true],.opts button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.day[aria-pressed=true] small{color:#fff!important}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:2px solid var(--line);background:var(--field);border-radius:12px;min-height:44px;padding:0 14px;font-weight:800;font-size:16px;cursor:pointer}
+.other{margin-top:10px}
+.lbl{display:block;font-weight:800;font-size:14px;margin:10px 0 4px}
+.opt{font-weight:600;color:var(--muted)}
+.tip{display:flex;align-items:center;gap:10px;background:light-dark(#fff7cc,#3a3200);border:2px solid var(--yellow);border-radius:16px;padding:10px 12px;margin:10px 0}
+.tip svg{width:26px;height:26px;color:var(--orange);flex:none}
+.tip div{flex:1;display:flex;flex-direction:column;line-height:1.25;font-size:14px}
+.tip b{font-size:15px}
+.tip button{border:0;background:var(--orange);color:#fff;font-weight:800;border-radius:10px;min-height:42px;padding:0 14px;cursor:pointer}
+.ghost{border:2px solid var(--pink);background:none;color:var(--pink);font-weight:800;border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer;margin-top:4px}
+.send{margin-top:0}
+.sum{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--muted);margin:0 2px 6px}.sum b{font-family:var(--fh);font-size:20px;color:var(--ink)}
+.err:empty{display:none}
+.tabs a.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.bar .bn{background:#fff;color:var(--pink);border-radius:99px;min-width:28px;height:28px;display:grid;place-items:center;font-size:15px;padding:0 6px}
+.bar #barTxt{flex:1;text-align:left;font-size:15px}
+.bar .bt{display:flex;align-items:center;gap:2px}
+.bar.bump{animation:bump .3s}
+@keyframes bump{40%{transform:scale(1.04)}}
+.lines .mini b{min-width:18px;text-align:center}
+.qty b{font-size:18px}
+.act{margin-top:auto}.act>.add,.act>.qty{width:100%}
+.toast{width:max-content;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:980px){.oh{position:relative;padding-top:18px!important}.grab{display:block;width:44px;height:5px;border-radius:9px;background:#ffffff88;position:absolute;left:50%;top:7px;transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.q.need,.bar.bump{animation:none}}
 /* info */
 .info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
 .box{background:var(--card);border:4px solid var(--c,var(--blue));border-radius:24px;padding:18px}
@@ -345,38 +390,44 @@ footer a{font-weight:800}
   </div>
 
   <aside class="order" id="order" aria-label="Tu pedido">
-   <div class="oh"><h2>Tu fiesta</h2><button class="x" id="closeO" type="button" aria-label="Cerrar">×</button></div>
-   <div class="ob">
+   <div class="oh" id="oh"><span class="grab" aria-hidden="true"></span><h2>Tu fiesta</h2><button class="x" id="closeO" type="button" aria-label="Cerrar">×</button></div>
+   <div class="ob" id="ob">
     <div id="lines"></div>
-    <h3 class="sec">¿Cuándo y dónde?</h3>
+    <div id="tip"></div>
     <form id="f" novalidate>
-     <fieldset>
-      <label>Tu nombre<input id="nombre" autocomplete="name" placeholder="Ej: Carla"></label>
-      <div class="row2">
-       <label>Fecha<input id="fecha" type="date"></label>
-       <label>Hora de inicio<input id="hora" type="time" step="900"></label>
+     <section class="q" id="qFecha"><h3>¿Qué día es la fiesta?</h3>
+      <div class="days" id="days" role="group" aria-label="Elegí el día"></div>
+      <label class="other" id="fechaOther" hidden>Elegí la fecha<input id="fecha" type="date"></label>
+     </section>
+     <section class="q" id="qHora"><h3>¿A qué hora empieza?</h3>
+      <div class="opts" id="hours" role="group" aria-label="Elegí la hora"></div>
+      <label class="other" id="horaOther" hidden>Otra hora<input id="hora" type="time" step="900"></label>
+     </section>
+     <section class="q"><h3>¿Cuántas horas?</h3>
+      <div class="opts" id="durs" role="group" aria-label="Duración"></div>
+      <p class="note">El precio es por 3 hs. Si querés más horas, te pasamos el valor al confirmar.</p>
+     </section>
+     <section class="q"><h3>¿Dónde es?</h3>
+      <div class="seg">
+       <label><input type="radio" name="loc" value="San Martín de los Andes" checked>San Martín</label>
+       <label><input type="radio" name="loc" value="Junín de los Andes">Junín</label>
       </div>
-      <label>Duración
-       <select id="dur"><option value="3">3 horas</option><option value="4">4 horas</option><option value="5">5 horas</option><option value="6">6 horas o más</option></select>
-      </label>
-      <div><span style="font-weight:800;font-size:14px">Localidad</span>
-       <div class="seg" style="margin-top:4px">
-        <label><input type="radio" name="loc" value="San Martín de los Andes" checked>San Martín</label>
-        <label><input type="radio" name="loc" value="Junín de los Andes">Junín</label>
-       </div></div>
-      <label>Dirección o barrio<input id="dir" autocomplete="street-address" placeholder="Opcional"></label>
-      <div><span style="font-weight:800;font-size:14px">¿Cómo pagás?</span>
-       <div class="seg" style="margin-top:4px">
-        <label><input type="radio" name="pago" value="Efectivo" checked>Efectivo</label>
-        <label><input type="radio" name="pago" value="Mercado Pago">Mercado Pago</label>
-       </div></div>
-      <label>Comentarios<textarea id="com" placeholder="Opcional: edad del cumpleañero, cantidad de chicos, si es en salón…"></textarea></label>
-     </fieldset>
+      <label style="margin-top:10px">Dirección o barrio <span class="opt">(opcional)</span><input id="dir" autocomplete="street-address" enterkeyhint="next" placeholder="Ej: Barrio Chacra 30"></label>
+     </section>
+     <section class="q" id="qNombre"><h3>Tus datos</h3>
+      <label>Tu nombre<input id="nombre" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" placeholder="Ej: Carla"></label>
+      <span class="lbl">¿Cómo pagás?</span>
+      <div class="seg">
+       <label><input type="radio" name="pago" value="Efectivo" checked>Efectivo</label>
+       <label><input type="radio" name="pago" value="Mercado Pago">Mercado Pago</label>
+      </div>
+      <label style="margin-top:10px">Comentarios <span class="opt">(opcional)</span><textarea id="com" rows="2" placeholder="Edad del cumpleañero, cantidad de chicos, si es en salón…"></textarea></label>
+     </section>
     </form>
-    <div class="sendbox"><p class="err" id="err" role="alert"></p>
-    <a class="send" id="send" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Consultar disponibilidad</a></div>
     <details><summary>Ver el mensaje que se envía</summary><div class="prev" id="prev"></div><button class="copy" id="copy" type="button">Copiar mensaje</button></details>
    </div>
+   <div class="sendbox"><p class="err" id="err" role="alert"></p><div class="sum" id="sum"><span>Total estimado · por 3 hs</span><b id="sendTot"></b></div>
+    <a class="send" id="send" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Consultar disponibilidad</a></div>
   </aside>
  </div>
 </section>
@@ -407,7 +458,7 @@ footer a{font-weight:800}
 </footer>
 
 <a class="fab" data-direct href="#" target="_blank" rel="noopener" aria-label="Consulta directa por WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
-<button class="bar" id="bar" type="button" hidden><span id="barTxt">Ver mi fiesta</span><span id="barTot"></span></button>
+<button class="bar" id="bar" type="button" hidden><span class="bn" id="barN">0</span><span id="barTxt">juegos en tu fiesta</span><span class="bt"><span id="barTot"></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
 <div class="shade" id="shade" hidden></div>
 <div class="toast" id="toast"></div>
 
@@ -432,44 +483,71 @@ const ITEMS=[
  {id:'liv',name:'Mini living infantil',inc:'Bloques blandos para los más chiquitos',price:35000,img:['living'],c:'var(--yellow)'},
  {id:'plaza',name:'Plaza blanda',inc:'Para los más chicos',price:65000,img:['plaza'],c:'var(--blue)'}];
 // =========================================
+// Qué juegos trae cada combo (para sugerir el combo cuando conviene)
+const COMP={c1:['inf','mete','tejo'],c2:['inf','plaza'],c3:['pool','mete','tejo'],c4:['inf','cama','pool'],c5:['mete','mete','tejo'],c6:['mete','pool','tejo']};
+const HOURS=['11:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];
+const DURS=[['3','3 hs'],['4','4 hs'],['5','5 hs'],['6','6 hs o más']];
 const ALL=[...COMBOS,...ITEMS],byId=Object.fromEntries(ALL.map(p=>[p.id,p]));
 const $=s=>document.querySelector(s);
 const money=n=>'$'+n.toLocaleString('es-AR');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let cart=[];const chosen={inf:'3x3'};
+const isCombo=id=>/^c\d$/.test(id);
+let cart=[];const chosen={inf:'3x3'};const S={dur:'3'};
 try{cart=JSON.parse(localStorage.getItem('cml_cart')||'[]').filter(l=>byId[l.id]&&l.q>0)}catch(e){cart=[]}
-const save=()=>{try{localStorage.setItem('cml_cart',JSON.stringify(cart))}catch(e){}};
+let saveT;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem('cml_cart',JSON.stringify(cart))}catch(e){}},250)};
 const key=(id,v)=>id+'|'+(v||'');
 const find=(id,v)=>cart.find(l=>key(l.id,l.v)===key(id,v));
-const label=l=>{const p=byId[l.id];return p.vars?p.name+' '+l.v:(l.id[0]==='c'&&/^c\d$/.test(l.id)?p.name+' ('+p.inc+')':p.name)};
+const label=l=>{const p=byId[l.id];return p.vars?p.name+' '+l.v:(isCombo(l.id)?p.name+' ('+p.inc+')':p.name)};
+const short=(id,v)=>{const p=byId[id];return p.vars?p.name+' '+v:p.name};
+const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
 
+// ---- catálogo: se dibuja UNA vez; después solo se actualiza el botón de la tarjeta tocada ----
+const actHTML=(id,v)=>{const l=find(id,v);return l
+ ?`<div class="qty"><button type="button" data-dec="${id}" data-v="${v}" aria-label="Quitar uno">−</button><span><b>${l.q}</b> en tu fiesta</span><button type="button" data-inc="${id}" data-v="${v}" aria-label="Sumar uno">+</button></div>`
+ :`<button class="add" type="button" data-inc="${id}" data-v="${v}">Agregar</button>`};
 function card(p){
- const v=p.vars?chosen[p.id]:'';const l=find(p.id,v);
- return `<article class="card" style="--c:${p.c}">
-  ${COMBOS.includes(p)?`<span class="hd">${p.name}</span>`:''}
-  <div class="pics">${p.img.map(k=>`<img src="${IMG[k]}" alt="" loading="lazy">`).join('')}</div>
-  <h3>${COMBOS.includes(p)?esc(p.inc):esc(p.name)}</h3>
-  ${COMBOS.includes(p)?'':`<p class="inc">${esc(p.inc)}</p>`}
+ const combo=isCombo(p.id),v=p.vars?chosen[p.id]:'';
+ return `<article class="card" style="--c:${p.c}" data-card="${p.id}">
+  ${combo?`<span class="hd">${p.name}</span>`:''}
+  <div class="pics">${p.img.map((k,i)=>`<img src="${IMG[k]}" alt="" loading="lazy" decoding="async">`).join('')}</div>
+  <h3>${esc(combo?p.inc:p.name)}</h3>
+  ${combo?'':`<p class="inc">${esc(p.inc)}</p>`}
   ${p.vars?`<div class="vars" role="group" aria-label="Medida">${p.vars.map(x=>`<button type="button" data-var="${p.id}" data-v="${x}" aria-pressed="${x===v}">${x}</button>`).join('')}</div>`:''}
   <div class="pr"><span class="price">${money(p.price)}</span><span class="hrs">${CFG.horasBase} HS</span></div>
-  ${l?`<div class="qty"><button type="button" data-dec="${p.id}" data-v="${v}" aria-label="Quitar uno">−</button><span>${l.q} en tu fiesta</span><button type="button" data-inc="${p.id}" data-v="${v}" aria-label="Sumar uno">+</button></div>`
-     :`<button class="add" type="button" data-inc="${p.id}" data-v="${v}">Agregar</button>`}
+  <div class="act">${actHTML(p.id,v)}</div>
  </article>`}
+$('#gCombos').innerHTML=COMBOS.map(card).join('');$('#gItems').innerHTML=ITEMS.map(card).join('');
+const updCard=id=>{const el=document.querySelector(`[data-card="${id}"] .act`);if(el)el.innerHTML=actHTML(id,byId[id].vars?chosen[id]:'')};
 
-function renderCards(){$('#gCombos').innerHTML=COMBOS.map(card).join('');$('#gItems').innerHTML=ITEMS.map(card).join('')}
+const total=()=>cart.reduce((s,l)=>s+byId[l.id].price*l.q,0);
+const count=()=>cart.reduce((s,l)=>s+l.q,0);
 
-function total(){return cart.reduce((s,l)=>s+byId[l.id].price*l.q,0)}
-function count(){return cart.reduce((s,l)=>s+l.q,0)}
+// ---- sugerencia de combo (como el "te conviene" de las apps de delivery) ----
+function bestCombo(){
+ const have={};for(const l of cart)if(!isCombo(l.id))have[l.id]=(have[l.id]||0)+l.q;
+ let best=null;
+ for(const c of COMBOS){const need={};for(const i of COMP[c.id])need[i]=(need[i]||0)+1;
+  if(Object.keys(need).every(i=>(have[i]||0)>=need[i])){const save=COMP[c.id].reduce((s,i)=>s+byId[i].price,0)-c.price;if(save>0&&(!best||save>best.save))best={c,save}}}
+ return best}
+function swapCombo(cid){
+ for(const i of COMP[cid]){const l=cart.find(x=>x.id===i);if(l){l.q--;if(l.q<=0)cart=cart.filter(x=>x!==l);updCard(i)}}
+ const ex=find(cid,'');if(ex)ex.q++;else cart.push({id:cid,v:'',q:1});
+ updCard(cid);save();renderOrder();toast(byId[cid].name+' aplicado');buzz();
+}
 
 function renderOrder(){
- const n=count();
+ const n=count(),tot=total();
  $('#cnt').textContent=n;
  $('#lines').innerHTML=n?`<ul class="lines">${cart.map(l=>`<li><span class="nm">${esc(label(l))}</span><span class="lp">${money(byId[l.id].price*l.q)}</span>
-   <span class="mini"><button type="button" data-dec="${l.id}" data-v="${l.v||''}" aria-label="Quitar uno">−</button>${l.q}<button type="button" data-inc="${l.id}" data-v="${l.v||''}" aria-label="Sumar uno">+</button></span>
+   <span class="mini"><button type="button" data-dec="${l.id}" data-v="${l.v||''}" aria-label="Quitar uno">−</button><b>${l.q}</b><button type="button" data-inc="${l.id}" data-v="${l.v||''}" aria-label="Sumar uno">+</button></span>
    <button class="rm" type="button" data-rm="${l.id}" data-v="${l.v||''}">Quitar</button></li>`).join('')}</ul>
-   <div class="tot"><span>Total</span><span>${money(total())}</span></div><p class="note">Precio por ${CFG.horasBase} hs. Si querés más horas, te pasamos el valor al confirmar.</p>`
-  :`<div class="empty"><svg viewBox="0 0 40 70" style="color:var(--pink)"><use href="#bal"/></svg><p>Todavía no sumaste juegos.<br>Elegí un combo o juegos sueltos.</p><p class="or">¿Preferís hablar directo? <a data-direct href="#" target="_blank" rel="noopener">Escribinos por WhatsApp</a></p></div>`;
- const bar=$('#bar');bar.hidden=!n;document.body.classList.toggle('has-cart',!!n);$('#barTxt').textContent=`Ver mi fiesta · ${n} ${n===1?'juego':'juegos'}`;$('#barTot').textContent=money(total());
+   <div class="tot"><span>Total</span><span>${money(tot)}</span></div>`
+  :`<div class="empty"><svg viewBox="0 0 40 70" style="color:var(--pink)"><use href="#bal"/></svg><p>Todavía no sumaste juegos.</p><button type="button" class="ghost" id="goCat">Ver juegos y combos</button><p class="or">¿Preferís hablar directo? <a data-direct href="${directHref()}" target="_blank" rel="noopener">Escribinos por WhatsApp</a></p></div>`;
+ const b=bestCombo();
+ $('#tip').innerHTML=b?`<div class="tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2zm-2 18h4v1a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"/></svg><div><b>Te conviene el ${b.c.name}</b><span>${esc(b.c.inc)}: ahorrás ${money(b.save)}</span></div><button type="button" data-swap="${b.c.id}">Cambiar</button></div>`:'';
+ const bar=$('#bar');bar.hidden=!n;document.body.classList.toggle('has-cart',!!n);
+ $('#barN').textContent=n;$('#barTxt').textContent=n===1?'juego en tu fiesta':'juegos en tu fiesta';$('#barTot').textContent=money(tot);
+ $('#sendTot').textContent=money(tot);$('#sum').hidden=!n;
  updateMsg();
 }
 
@@ -478,31 +556,32 @@ function change(id,v,d){
  if(!l&&d>0){l={id,v:v||'',q:0};cart.push(l)}
  if(!l)return;
  l.q+=d;if(l.q<=0)cart=cart.filter(x=>x!==l);
- save();renderCards();renderOrder();
- if(d>0&&l.q===1)toast((byId[id].vars?byId[id].name+' '+v:byId[id].name)+' agregado');
+ updCard(id);save();renderOrder();buzz();
+ if(d>0){const b=$('#bar');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');if(l.q===1)toast(short(id,v)+' agregado')}
 }
 
-let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1600)}
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1400)}
 
-document.addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;
- if(b.dataset.inc)change(b.dataset.inc,b.dataset.v,1);
- else if(b.dataset.dec)change(b.dataset.dec,b.dataset.v,-1);
- else if(b.dataset.rm){const l=find(b.dataset.rm,b.dataset.v);if(l)change(l.id,l.v,-l.q)}
- else if(b.dataset.var){chosen[b.dataset.var]=b.dataset.v;renderCards()}
-});
+// ---- fecha y hora con un toque ----
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=new Date();today.setHours(0,0,0,0);
+$('#fecha').min=iso(today);
+const WD=['dom','lun','mar','mié','jue','vie','sáb'],MO=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+let dh='';for(let i=0;i<28;i++){const d=new Date(today);d.setDate(d.getDate()+i);const we=d.getDay()===0||d.getDay()===6;
+ dh+=`<button type="button" class="day${we?' we':''}" data-day="${iso(d)}" aria-pressed="false"><small>${i===0?'Hoy':i===1?'Mañana':WD[d.getDay()]}</small><b>${d.getDate()}</b><small>${MO[d.getMonth()]}</small></button>`}
+$('#days').innerHTML=dh+`<button type="button" class="day more" data-day="other" aria-pressed="false"><small>Otra</small><b>+</b><small>fecha</small></button>`;
+$('#hours').innerHTML=HOURS.map(h=>`<button type="button" data-hour="${h}" aria-pressed="false">${h}</button>`).join('')+`<button type="button" data-hour="other" aria-pressed="false">Otra</button>`;
+$('#durs').innerHTML=DURS.map(([v,t])=>`<button type="button" data-dur="${v}" aria-pressed="${v===S.dur}">${t}</button>`).join('');
+const press=(sel,attr,val)=>{for(const b of document.querySelectorAll(sel))b.setAttribute('aria-pressed',String(b.dataset[attr]===val))};
+function pickDay(v){press('[data-day]','day',v);const o=v==='other';$('#fechaOther').hidden=!o;if(o){$('#fecha').focus();try{$('#fecha').showPicker()}catch(e){}}else $('#fecha').value=v;markOk('#qFecha');updateMsg()}
+function pickHour(v){press('[data-hour]','hour',v);const o=v==='other';$('#horaOther').hidden=!o;if(o){$('#hora').focus();try{$('#hora').showPicker()}catch(e){}}else $('#hora').value=v;markOk('#qHora');updateMsg()}
 
-// fecha mínima: hoy
-const t=new Date();const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-$('#fecha').min=iso(t);
 try{const d=JSON.parse(localStorage.getItem('cml_form')||'{}');for(const k of ['nombre','dir'])if(d[k])$('#'+k).value=d[k]}catch(e){}
 
 function fechaTxt(v){if(!v)return'';const[y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'}).replace(',','')}
-function val(){
- const r=s=>document.querySelector(`input[name=${s}]:checked`).value;
- return{nombre:$('#nombre').value.trim(),fecha:$('#fecha').value,hora:$('#hora').value,dur:$('#dur').value,loc:r('loc'),dir:$('#dir').value.trim(),pago:r('pago'),com:$('#com').value.trim()}
-}
-function missing(v){const m=[];if(!count())m.push('elegí al menos un juego');if(!v.nombre)m.push('tu nombre');if(!v.fecha)m.push('la fecha');else if(v.fecha<iso(new Date()))m.push('una fecha que no haya pasado');if(!v.hora)m.push('la hora');return m}
+function val(){const r=s=>document.querySelector(`input[name=${s}]:checked`).value;
+ return{nombre:$('#nombre').value.trim(),fecha:$('#fecha').value,hora:$('#hora').value,dur:S.dur,loc:r('loc'),dir:$('#dir').value.trim(),pago:r('pago'),com:$('#com').value.trim()}}
+function missing(v){const m=[];if(!count())m.push(['juegos','#lines']);if(!v.fecha||v.fecha<iso(today))m.push(['el día','#qFecha']);if(!v.hora)m.push(['la hora','#qHora']);if(!v.nombre)m.push(['tu nombre','#qNombre']);return m}
 function msg(v){
  const durTxt=v.dur==='6'?'6 horas o más':v.dur+' horas';
  let s=`¡Hola ${CFG.empresa}! 👋\n`;
@@ -513,38 +592,74 @@ function msg(v){
  if(v.com)s+=`\n*Comentarios:* ${v.com}`;
  return s+'\n\n¡Gracias!';
 }
-function updateMsg(){
+let msgT;function updateMsg(){clearTimeout(msgT);msgT=setTimeout(doMsg,60)}
+function doMsg(){
  const v=val(),m=missing(v),text=msg(v);
  $('#prev').textContent=text;
  const a=$('#send');a.href=`https://api.whatsapp.com/send?phone=${CFG.whatsapp}&text=${encodeURIComponent(text)}`;
  a.setAttribute('aria-disabled',m.length?'true':'false');
- if($('#err').textContent)showErr(v,m);
+ if($('#err').textContent)$('#err').textContent=m.length?'Falta: '+m.map(x=>x[0]).join(', ')+'.':'';
  try{localStorage.setItem('cml_form',JSON.stringify({nombre:v.nombre,dir:v.dir}))}catch(e){}
 }
-function showErr(v,m){
- $('#err').textContent=m.length?'Falta: '+m.join(', ')+'.':'';
- $('#nombre').classList.toggle('bad',!v.nombre);$('#fecha').classList.toggle('bad',!v.fecha||v.fecha<iso(new Date()));$('#hora').classList.toggle('bad',!v.hora);
-}
+const markOk=s=>$(s).classList.remove('need');
 const directTxt=`¡Hola ${CFG.empresa}! 👋 Quería hacer una consulta sobre el alquiler de juegos para un cumpleaños.`;
-const setDirect=()=>{for(const a of document.querySelectorAll('[data-direct]'))a.href=`https://api.whatsapp.com/send?phone=${CFG.whatsapp}&text=${encodeURIComponent(directTxt)}`};
-$('#f').addEventListener('input',updateMsg);$('#f').addEventListener('change',updateMsg);
+function directHref(){return `https://api.whatsapp.com/send?phone=${CFG.whatsapp}&text=${encodeURIComponent(directTxt)}`}
+for(const a of document.querySelectorAll('[data-direct]'))a.href=directHref();
+
+// ---- un solo listener para todos los toques ----
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.inc)change(d.inc,d.v,1);
+ else if(d.dec)change(d.dec,d.v,-1);
+ else if(d.rm){const l=find(d.rm,d.v);if(l)change(l.id,l.v,-l.q)}
+ else if(d.var){chosen[d.var]=d.v;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',String(x===b));updCard(d.var)}
+ else if(d.swap)swapCombo(d.swap);
+ else if(d.day)pickDay(d.day);
+ else if(d.hour)pickHour(d.hour);
+ else if(d.dur){S.dur=d.dur;press('[data-dur]','dur',d.dur);updateMsg()}
+ else if(b.id==='goCat'){closeO();document.getElementById('combos').scrollIntoView({behavior:'smooth'})}
+});
+$('#f').addEventListener('input',e=>{if(e.target.id==='nombre')markOk('#qNombre');if(e.target.id==='fecha')markOk('#qFecha');if(e.target.id==='hora')markOk('#qHora');updateMsg()});
+$('#f').addEventListener('change',updateMsg);
 $('#f').addEventListener('submit',e=>e.preventDefault());
+$('#nombre').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
 $('#send').addEventListener('click',e=>{
- const v=val(),m=missing(v);
- if(m.length){e.preventDefault();showErr(v,m);if(!count())closeO();return}
+ doMsg();const v=val(),m=missing(v);
+ if(m.length){e.preventDefault();$('#err').textContent='Falta: '+m.map(x=>x[0]).join(', ')+'.';
+  for(const[,s]of m)if(s!=='#lines')$(s).classList.add('need');
+  if(!count()){closeO();document.getElementById('combos').scrollIntoView({behavior:'smooth'});return}
+  const first=$(m[0][1]);first.scrollIntoView({behavior:'smooth',block:'center'});
+  if(m[0][1]==='#qNombre')setTimeout(()=>$('#nombre').focus({preventScroll:true}),350);
+  buzz();return}
  $('#err').textContent='';toast('Abriendo WhatsApp…');
 });
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#prev').textContent);toast('Mensaje copiado')}catch(e){toast('No se pudo copiar')}});
 
-// panel en celular
+// ---- hoja del pedido en celular: botón atrás, deslizar para cerrar, sin scroll de fondo ----
 const isSheet=()=>matchMedia('(max-width:980px)').matches;
-function openO(){if(isSheet()){$('#order').classList.add('open');$('#shade').hidden=false}else $('#order').scrollIntoView({behavior:'smooth',block:'start'})}
-function closeO(){$('#order').classList.remove('open');$('#shade').hidden=true}
+const order=$('#order');let pushed=false;
+function openO(){
+ if(!isSheet()){order.scrollIntoView({behavior:'smooth',block:'start'});return}
+ order.style.transform='';order.classList.add('open');$('#shade').hidden=false;document.documentElement.classList.add('lock');
+ try{history.pushState({sheet:1},'');pushed=true}catch(e){}
+}
+function hide(){order.classList.remove('open');order.style.transform='';$('#shade').hidden=true;document.documentElement.classList.remove('lock')}
+function closeO(){if(!order.classList.contains('open'))return;if(pushed){pushed=false;try{history.back();return}catch(e){}}hide()}
+addEventListener('popstate',()=>{pushed=false;hide()});
 $('#bar').addEventListener('click',openO);$('#cartTop').addEventListener('click',openO);
 $('#closeO').addEventListener('click',closeO);$('#shade').addEventListener('click',closeO);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeO()});
+let y0=null,dy=0;
+$('#oh').addEventListener('touchstart',e=>{if(isSheet()){y0=e.touches[0].clientY;dy=0;order.style.transition='none'}},{passive:true});
+$('#oh').addEventListener('touchmove',e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);order.style.transform=`translateY(${dy}px)`},{passive:true});
+$('#oh').addEventListener('touchend',()=>{if(y0===null)return;order.style.transition='';y0=null;if(dy>90)closeO();else order.style.transform=''});
 
-renderCards();renderOrder();setDirect();
+// chips Combos / Juegos: marcar la sección visible
+const tabs=document.querySelectorAll('.tabs a');
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting)for(const t of tabs)t.classList.toggle('on',t.getAttribute('href')==='#'+x.target.id)},{rootMargin:'-45% 0px -50% 0px'});
+ for(const id of ['combos','juegos'])io.observe(document.getElementById(id))}
+
+renderOrder();doMsg();
 }
 </script>
 </body>
