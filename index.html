@@ -277,6 +277,7 @@ button,a,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation
 .bar .bt{display:flex;align-items:center;gap:2px}
 .bar.bump{animation:bump .3s}
 @keyframes bump{40%{transform:scale(1.04)}}
+.xline{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);padding:8px 0 0;font-weight:700}.xline span:last-child{white-space:nowrap}
 .lines .mini b{min-width:18px;text-align:center}
 .qty b{font-size:18px}
 .act{margin-top:auto}.act>.add,.act>.qty{width:100%}
@@ -382,7 +383,7 @@ footer a{font-weight:800}
    <nav class="tabs" aria-label="Catálogo"><a href="#combos">Combos</a><a href="#juegos">Juegos sueltos</a></nav>
    <div id="combos" style="padding-top:6px">
     <h2 class="h2">Combos <span class="pill" style="background:var(--yellow);color:#1b2160">¡conviene!</span></h2>
-    <p class="sub">Todos los precios son por 3 horas de juego, con entrega, armado y retiro incluidos.</p>
+    <p class="sub">Todos los precios son por 3 horas de juego, con entrega, armado y retiro incluidos. Cada hora extra suma $20.000 al pedido.</p>
     <div class="grid" id="gCombos"></div>
    </div>
    <div id="juegos" style="padding-top:34px">
@@ -408,7 +409,7 @@ footer a{font-weight:800}
      </section>
      <section class="q"><h3>¿Cuántas horas?</h3>
       <div class="opts" id="durs" role="group" aria-label="Duración"></div>
-      <p class="note">El precio es por 3 hs. Si querés más horas, te pasamos el valor al confirmar.</p>
+      <p class="note">Los precios incluyen 3 hs. Cada hora extra suma $20.000 al pedido.</p>
      </section>
      <section class="q"><h3>¿Dónde es?</h3>
       <div class="seg">
@@ -429,7 +430,7 @@ footer a{font-weight:800}
     </form>
     <details><summary>Ver el mensaje que se envía</summary><div class="prev" id="prev"></div><button class="copy" id="copy" type="button">Copiar mensaje</button></details>
    </div>
-   <div class="sendbox"><p class="err" id="err" role="alert"></p><div class="sum" id="sum"><span>Total estimado · por 3 hs</span><b id="sendTot"></b></div>
+   <div class="sendbox"><p class="err" id="err" role="alert"></p><div class="sum" id="sum"><span id="sumLbl">Total estimado · 3 hs</span><b id="sendTot"></b></div>
     <a class="send" id="send" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Consultar disponibilidad</a></div>
   </aside>
  </div>
@@ -448,7 +449,7 @@ footer a{font-weight:800}
     </div>
    </div>
    <div class="box" style="--c:var(--blue)"><h3>Dónde llegamos</h3><p>San Martín de los Andes y Junín de los Andes, con envío sin cargo.</p><p>Llevamos, armamos y retiramos los juegos. Vos solo disfrutás.</p></div>
-   <div class="box" style="--c:var(--purple)"><h3>Medios de pago</h3><p><b>Efectivo</b> o <b>Mercado Pago</b>.</p><p>Alquiler por 3 horas o más, si lo necesitás. Las horas extra se consultan.</p></div>
+   <div class="box" style="--c:var(--purple)"><h3>Medios de pago</h3><p><b>Efectivo</b> o <b>Mercado Pago</b>.</p><p>Alquiler por 3 horas. Cada hora extra suma <b>$20.000</b> al pedido, hasta 8 hs.</p></div>
   </div>
  </div>
 </section>
@@ -468,7 +469,7 @@ footer a{font-weight:800}
 <script>
 {
 // ====== CONFIGURACIÓN (editar acá) ======
-const CFG={empresa:'Castillos Mágicos Los Luises',whatsapp:'5492944108729',horasBase:3};
+const CFG={empresa:'Castillos Mágicos Los Luises',whatsapp:'5492944108729',horasBase:3,horasMax:8,precioHoraExtra:20000};
 const IMG={inflable:'img/inflable.jpg',cama:'img/cama.jpg',pool:'img/pool.jpg',metegol:'img/metegol.jpg',plaza:'img/plaza.jpg',tejo:'img/tejo.svg',living:'img/living.svg'};
 const COMBOS=[
  {id:'c1',name:'Combo 1',inc:'Inflable + Metegol + Tejo de aire',price:90000,img:['inflable','metegol','tejo'],c:'var(--orange)'},
@@ -489,7 +490,7 @@ const ITEMS=[
 // Qué juegos trae cada combo (para sugerir el combo cuando conviene)
 const COMP={c1:['inf','mete','tejo'],c2:['inf','plaza'],c3:['pool','mete','tejo'],c4:['inf','cama','pool'],c5:['mete','mete','tejo'],c6:['mete','pool','tejo']};
 const HOURS=['11:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];
-const DURS=[['3','3 hs'],['4','4 hs'],['5','5 hs'],['6','6 hs o más']];
+const DURS=[];for(let h=CFG.horasBase;h<=CFG.horasMax;h++)DURS.push([String(h),h+' hs']);
 const ALL=[...COMBOS,...ITEMS],byId=Object.fromEntries(ALL.map(p=>[p.id,p]));
 const $=s=>document.querySelector(s);
 const money=n=>'$'+n.toLocaleString('es-AR');
@@ -522,7 +523,10 @@ function card(p){
 $('#gCombos').innerHTML=COMBOS.map(card).join('');$('#gItems').innerHTML=ITEMS.map(card).join('');
 const updCard=id=>{const el=document.querySelector(`[data-card="${id}"] .act`);if(el)el.innerHTML=actHTML(id,byId[id].vars?chosen[id]:'')};
 
-const total=()=>cart.reduce((s,l)=>s+byId[l.id].price*l.q,0);
+const subtotal=()=>cart.reduce((s,l)=>s+byId[l.id].price*l.q,0);
+const extraH=()=>Math.max(0,Number(S.dur)-CFG.horasBase);
+const extraP=()=>cart.length?extraH()*CFG.precioHoraExtra:0;
+const total=()=>subtotal()+extraP();
 const count=()=>cart.reduce((s,l)=>s+l.q,0);
 
 // ---- sugerencia de combo (como el "te conviene" de las apps de delivery) ----
@@ -544,12 +548,13 @@ function renderOrder(){
  $('#lines').innerHTML=n?`<ul class="lines">${cart.map(l=>`<li><span class="nm">${esc(label(l))}</span><span class="lp">${money(byId[l.id].price*l.q)}</span>
    <span class="mini"><button type="button" data-dec="${l.id}" data-v="${l.v||''}" aria-label="Quitar uno">−</button><b>${l.q}</b><button type="button" data-inc="${l.id}" data-v="${l.v||''}" aria-label="Sumar uno">+</button></span>
    <button class="rm" type="button" data-rm="${l.id}" data-v="${l.v||''}">Quitar</button></li>`).join('')}</ul>
-   <div class="tot"><span>Total</span><span>${money(tot)}</span></div>`
+   ${extraP()?`<div class="xline"><span>${extraH()} ${extraH()===1?'hora extra':'horas extra'} × ${money(CFG.precioHoraExtra)}</span><span>${money(extraP())}</span></div>`:''}
+   <div class="tot"><span>Total · ${S.dur} hs</span><span>${money(tot)}</span></div>`
   :`<div class="empty"><svg viewBox="0 0 40 70" style="color:var(--pink)"><use href="#bal"/></svg><p>Todavía no sumaste juegos.</p><button type="button" class="ghost" id="goCat">Ver juegos y combos</button><p class="or">¿Preferís hablar directo? <a data-direct href="${directHref()}" target="_blank" rel="noopener">Escribinos por WhatsApp</a></p></div>`;
  const b=bestCombo();
  $('#tip').innerHTML=b?`<div class="tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2zm-2 18h4v1a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z"/></svg><div><b>Te conviene el ${b.c.name}</b><span>${esc(b.c.inc)}: ahorrás ${money(b.save)}</span></div><button type="button" data-swap="${b.c.id}">Cambiar</button></div>`:'';
  const bar=$('#bar');bar.hidden=!n;document.body.classList.toggle('has-cart',!!n);
- $('#barN').textContent=n;$('#barTxt').textContent=n===1?'juego en tu fiesta':'juegos en tu fiesta';$('#barTot').textContent=money(tot);
+ $('#barN').textContent=n;$('#barTxt').textContent=n===1?'juego en tu fiesta':'juegos en tu fiesta';$('#barTot').textContent=money(tot);$('#sumLbl').textContent=`Total estimado · ${S.dur} hs`;
  $('#sendTot').textContent=money(tot);$('#sum').hidden=!n;
  updateMsg();
 }
@@ -586,11 +591,12 @@ function val(){const r=s=>document.querySelector(`input[name=${s}]:checked`).val
  return{nombre:$('#nombre').value.trim(),fecha:$('#fecha').value,hora:$('#hora').value,dur:S.dur,loc:r('loc'),dir:$('#dir').value.trim(),pago:r('pago'),com:$('#com').value.trim()}}
 function missing(v){const m=[];if(!count())m.push(['juegos','#lines']);if(!v.fecha||v.fecha<iso(today))m.push(['el día','#qFecha']);if(!v.hora)m.push(['la hora','#qHora']);if(!v.nombre)m.push(['tu nombre','#qNombre']);return m}
 function msg(v){
- const durTxt=v.dur==='6'?'6 horas o más':v.dur+' horas';
+ const durTxt=v.dur+' horas';const xh=extraH();
  let s=`¡Hola ${CFG.empresa}! 👋\n`;
  s+=`${v.nombre?`Soy ${v.nombre}. `:''}Quiero contratar su servicio para el *${fechaTxt(v.fecha)||'(fecha)'}* a las *${v.hora||'(hora)'} hs* (${durTxt}). ¿Están disponibles para esa fecha?\n\n`;
  s+=`*Mi pedido:*\n${cart.map(l=>`• ${l.q}x ${label(l)} — ${money(byId[l.id].price*l.q)}`).join('\n')||'• (sin juegos)'}\n`;
- s+=`*Total estimado:* ${money(total())} (por ${CFG.horasBase} hs)\n\n`;
+ if(xh&&cart.length)s+=`• ${xh} ${xh===1?'hora extra':'horas extra'} (${xh} × ${money(CFG.precioHoraExtra)}) — ${money(extraP())}\n`;
+ s+=`*Total estimado:* ${money(total())} (${v.dur} hs)\n\n`;
  s+=`*Lugar:* ${v.loc}${v.dir?' — '+v.dir:''}\n*Pago:* ${v.pago}`;
  if(v.com)s+=`\n*Comentarios:* ${v.com}`;
  return s+'\n\n¡Gracias!';
@@ -619,7 +625,7 @@ document.addEventListener('click',e=>{
  else if(d.swap)swapCombo(d.swap);
  else if(d.day)pickDay(d.day);
  else if(d.hour)pickHour(d.hour);
- else if(d.dur){S.dur=d.dur;press('[data-dur]','dur',d.dur);updateMsg()}
+ else if(d.dur){S.dur=d.dur;press('[data-dur]','dur',d.dur);renderOrder()}
  else if(b.id==='goCat'){closeO();document.getElementById('combos').scrollIntoView({behavior:'smooth'})}
 });
 $('#f').addEventListener('input',e=>{if(e.target.id==='nombre')markOk('#qNombre');if(e.target.id==='fecha')markOk('#qFecha');if(e.target.id==='hora')markOk('#qHora');updateMsg()});
