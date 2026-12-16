@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Castillos Mágicos Los Luises</title>
-<meta name="description" content="Alquiler de castillos inflables, cama elástica, pool, metegol, tejo y plaza blanda para cumpleaños en San Martín de los Andes y Junín de los Andes. Armá tu fiesta y consultá disponibilidad por WhatsApp.">
+<meta name="description" content="Alquiler de castillos inflables, cama elástica, pool, metegol, tejo, ping pong, yenga gigante y plaza blanda para cumpleaños en San Martín de los Andes y Junín de los Andes. Armá tu fiesta y consultá disponibilidad por WhatsApp.">
 <meta name="theme-color" content="#1b2a8f">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://castillos-magicos.vercel.app/">
@@ -12,7 +12,7 @@
 <meta property="og:locale" content="es_AR">
 <meta property="og:site_name" content="Castillos Mágicos Los Luises">
 <meta property="og:title" content="Castillos Mágicos Los Luises · Inflables y juegos para cumpleaños">
-<meta property="og:description" content="Armá tu fiesta: inflables, cama elástica, pool, metegol, tejo y plaza blanda. Envío sin cargo en San Martín y Junín de los Andes. Reservá por WhatsApp.">
+<meta property="og:description" content="Armá tu fiesta: inflables, cama elástica, pool, metegol, tejo, ping pong, yenga y plaza blanda. Envío sin cargo en San Martín y Junín de los Andes. Reservá por WhatsApp.">
 <meta property="og:url" content="https://castillos-magicos.vercel.app/">
 <meta property="og:image" content="https://castillos-magicos.vercel.app/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -136,8 +136,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:30px}
 .card{--c:var(--pink);background:var(--card);border:4px solid var(--c);border-radius:24px;padding:12px;display:flex;flex-direction:column;gap:10px;position:relative}
 .card .hd{align-self:center;margin-top:-26px;background:var(--c);color:#fff;font-family:var(--fh);font-weight:800;font-size:20px;border-radius:12px;padding:0 16px;box-shadow:0 3px 0 #0002}
-.pics{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--field)}
+.pics{display:grid;grid-template-rows:minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--field)}
 .pics img{width:100%;height:100%;object-fit:cover;display:block}
+.pics img.cut{object-fit:contain;padding:3%;background:light-dark(#e3f4ff,#14204a)}
 .card h3{font-size:21px}
 .card .inc{color:var(--muted);font-size:15px;margin:-6px 0 0;line-height:1.35}
 .pr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -225,6 +226,7 @@ summary{cursor:pointer;font-weight:800;color:var(--muted);min-height:32px}
  .card>*{grid-column:2}
  .card .pics{grid-column:1;grid-row:1/span 6;aspect-ratio:1;grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:2px;border-radius:14px}
  .pics img:only-child,.pics img:first-child:nth-last-child(3){grid-column:1/-1}
+ .card .pics{grid-template-rows:repeat(2,minmax(0,1fr))}.pics img{min-height:0}.pics img:only-child{grid-row:1/-1}
  .card .hd{margin:0;align-self:start;justify-self:start;font-size:14px;padding:0 10px;border-radius:8px}
  .card h3{font-size:18px;line-height:1.15}
  .card .inc{margin:0;font-size:14px}
@@ -328,7 +330,7 @@ footer a{font-weight:800}
     <span class="w" aria-hidden="true"><span>M</span><span>Á</span><span>G</span><span>I</span><span>C</span><span>O</span><span>S</span></span>
     <span class="sign" aria-hidden="true"><span>LOS LUISES</span></span>
    </h1>
-   <p class="lead">Inflables, cama elástica, pool, metegol, tejo y plaza blanda para tu cumple. Elegí los juegos, marcá la fecha y nos llega tu pedido por WhatsApp.</p>
+   <p class="lead">Inflables, cama elástica, pool, metegol, tejo, ping pong, yenga gigante y plaza blanda para tu cumple. Elegí los juegos, marcá la fecha y nos llega tu pedido por WhatsApp.</p>
    <div class="chips">
     <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#26b847" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7h12v9H1zM13 10h5l3 3v3h-8"/><circle cx="5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Envío sin cargo a SMA y Junín</span>
     <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Turnos de 3 hs o más</span>
@@ -469,14 +471,16 @@ footer a{font-weight:800}
 {
 // ====== CONFIGURACIÓN (editar acá) ======
 const CFG={empresa:'Castillos Mágicos Los Luises',whatsapp:'5492944108729',horasBase:3};
-const IMG={inflable:'img/inflable.jpg',cama:'img/cama.jpg',pool:'img/pool.jpg',metegol:'img/metegol.jpg',plaza:'img/plaza.jpg',tejo:'img/tejo.svg',living:'img/living.svg'};
+const IMG={inflable:'img/inflable.jpg',cama:'img/cama.jpg',pool:'img/pool.jpg',metegol:'img/metegol.jpg',plaza:'img/plaza.jpg',tejo:'img/tejo.svg',living:'img/living.svg',yenga:'img/yenga.webp',pingpong:'img/pingpong.webp'};
 const COMBOS=[
  {id:'c1',name:'Combo 1',inc:'Inflable + Metegol + Tejo de aire',price:90000,img:['inflable','metegol','tejo'],c:'var(--orange)'},
  {id:'c2',name:'Combo 2',inc:'Inflable + Plaza blanda',price:90000,img:['inflable','plaza'],c:'var(--blue)'},
  {id:'c3',name:'Combo 3',inc:'Mesa de pool + Metegol + Tejo de aire',price:95000,img:['pool','metegol','tejo'],c:'var(--green)'},
  {id:'c4',name:'Combo 4',inc:'Inflable 3x3 + Cama elástica + Mesa de pool',price:130000,img:['inflable','cama','pool'],c:'var(--purple)'},
  {id:'c5',name:'Combo 5',inc:'Dos metegol + Tejo de aire',price:65000,img:['metegol','metegol','tejo'],c:'var(--pink)'},
- {id:'c6',name:'Combo 6',inc:'Metegol + Mesa de pool + Tejo de aire',price:65000,img:['metegol','pool','tejo'],c:'var(--green)'}];
+ {id:'c6',name:'Combo 6',inc:'Metegol + Mesa de pool + Tejo de aire',price:65000,img:['metegol','pool','tejo'],c:'var(--green)'},
+ {id:'c7',name:'Combo 7',inc:'Mesa de ping pong + Metegol + Mesa de pool',price:80000,img:['pingpong','metegol','pool'],c:'var(--blue)'},
+ {id:'c8',name:'Combo 8',inc:'Yenga gigante + Mesa de pool + Metegol',price:80000,img:['yenga','pool','metegol'],c:'var(--orange)'}];
 const ITEMS=[
  {id:'inf',name:'Castillo inflable',inc:'Elegí la medida',price:65000,img:['inflable'],vars:['6x3','3x3','2x2'],c:'var(--pink)'},
  {id:'cama',name:'Cama elástica',inc:'Con red de protección',price:65000,img:['cama'],c:'var(--blue)'},
@@ -484,12 +488,15 @@ const ITEMS=[
  {id:'mete',name:'Metegol',inc:'Para jugar de a 2 o de a 4',price:35000,img:['metegol'],c:'var(--orange)'},
  {id:'tejo',name:'Tejo de aire',inc:'Mesa de air hockey',price:35000,img:['tejo'],c:'var(--purple)'},
  {id:'liv',name:'Mini living infantil',inc:'Bloques blandos para los más chiquitos',price:35000,img:['living'],c:'var(--yellow)'},
- {id:'plaza',name:'Plaza blanda',inc:'Para los más chicos',price:65000,img:['plaza'],c:'var(--blue)'}];
+ {id:'plaza',name:'Plaza blanda',inc:'Para los más chicos',price:65000,img:['plaza'],c:'var(--blue)'},
+ {id:'yenga',name:'Yenga gigante',inc:'Torre de bloques de madera',price:35000,img:['yenga'],c:'var(--orange)'},
+ {id:'ping',name:'Mesa de ping pong',inc:'Para jugar de a 2 o de a 4',price:50000,img:['pingpong'],c:'var(--green)'}];
 // =========================================
 // Qué juegos trae cada combo (para sugerir el combo cuando conviene)
-const COMP={c1:['inf','mete','tejo'],c2:['inf','plaza'],c3:['pool','mete','tejo'],c4:['inf','cama','pool'],c5:['mete','mete','tejo'],c6:['mete','pool','tejo']};
+const COMP={c1:['inf','mete','tejo'],c2:['inf','plaza'],c3:['pool','mete','tejo'],c4:['inf','cama','pool'],c5:['mete','mete','tejo'],c6:['mete','pool','tejo'],c7:['ping','mete','pool'],c8:['yenga','pool','mete']};
 const HOURS=['11:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];
 const DURS=[['3','3 hs'],['4','4 hs'],['5','5 hs'],['6','6 hs o más']];
+const CUT=new Set(['yenga','pingpong']);
 const ALL=[...COMBOS,...ITEMS],byId=Object.fromEntries(ALL.map(p=>[p.id,p]));
 const $=s=>document.querySelector(s);
 const money=n=>'$'+n.toLocaleString('es-AR');
@@ -512,7 +519,7 @@ function card(p){
  const combo=isCombo(p.id),v=p.vars?chosen[p.id]:'';
  return `<article class="card" style="--c:${p.c}" data-card="${p.id}">
   ${combo?`<span class="hd">${p.name}</span>`:''}
-  <div class="pics">${p.img.map((k,i)=>`<img src="${IMG[k]}" alt="" loading="lazy" decoding="async">`).join('')}</div>
+  <div class="pics">${p.img.map((k,i)=>`<img src="${IMG[k]}"${CUT.has(k)?' class="cut"':''} alt="" loading="lazy" decoding="async">`).join('')}</div>
   <h3>${esc(combo?p.inc:p.name)}</h3>
   ${combo?'':`<p class="inc">${esc(p.inc)}</p>`}
   ${p.vars?`<div class="vars" role="group" aria-label="Medida">${p.vars.map(x=>`<button type="button" data-var="${p.id}" data-v="${x}" aria-pressed="${x===v}">${x}</button>`).join('')}</div>`:''}
